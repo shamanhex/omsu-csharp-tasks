@@ -43,23 +43,7 @@ namespace Labs
             catch (Exception ex)
             {
                 Console.WriteLine($"ERROR: {ex.Message}");
-            }
-
-            void foo(int val)
-            {
-                if (val == 0)
-                {
-                    Console.WriteLine("Нельзя делить на 0");
-                    return;
-                }
-                if (val < 0)
-                {
-                    Console.WriteLine("Val должен быть больше 0");
-                    return;
-                }
-                //...
-                
-            }
+            }            
         }
 
         public static void ValidateMenuItem(int menuItem)
