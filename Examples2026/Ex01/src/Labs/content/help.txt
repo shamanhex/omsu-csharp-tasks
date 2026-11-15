@@ -1,0 +1,5 @@
+HELP:
+    --task - task number
+    -x - value of X
+    -y - value of Y
+    -z - value of Z

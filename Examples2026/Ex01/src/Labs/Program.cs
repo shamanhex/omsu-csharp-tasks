@@ -11,11 +11,10 @@ namespace Labs
         {            
             if (args.Length == 0)
             {
-                Console.WriteLine("HELP:");
-                Console.WriteLine("    --task - task number");
-                Console.WriteLine("    -x - value of X");
-                Console.WriteLine("    -y - value of Y");
-                Console.WriteLine("    -z - value of Z");
+                using (var help = new HelpContent())
+                {
+                    Console.Write(help.ReadAll());
+                }
             }
 
             try
