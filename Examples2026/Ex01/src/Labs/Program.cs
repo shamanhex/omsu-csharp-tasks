@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Labs.Utils;
+using Labs.Validate;
+using static Labs.Utils.IOUtils;
 
 namespace Labs
 {
@@ -18,12 +20,12 @@ namespace Labs
 
             try
             {
-                int iTask = IOUtils.GetArg<int>("--task", new AndExpression(new GreaterThan(0), new LessThan(2)));
+                int iTask = IOUtils.GetArg<int>("--task", new AndExpression<int>(new GreaterThan(0), new LessThan(2)));
                     iTask = IOUtils.GetArg<int>("--task", new GreaterThan(0).And(new LessThan(2)));
                     iTask = IOUtils.GetArg<int>("--task", ValidateMenuItem);
                     iTask = IOUtils.GetArg<int>("--task", (value) =>
                     {
-                        if (menuItem <= 0 && menuItem >= 2)
+                        if (value <= 0 && value >= 2)
                         {
                             throw new ValidationException("MenuItem not found");
                         }
@@ -40,7 +42,7 @@ namespace Labs
             } 
             catch (Exception ex)
             {
-                Console.WriteLine("ERROR: Value {0} is not integer", parameters["--task"]);
+                Console.WriteLine($"ERROR: {ex.Message}");
             }
 
             void foo(int val)
@@ -60,7 +62,7 @@ namespace Labs
             }
         }
 
-        public void ValidateMenuItem(int menuItem)
+        public static void ValidateMenuItem(int menuItem)
         {
             if (menuItem <= 0 && menuItem >= 2)
             {
@@ -68,4 +70,5 @@ namespace Labs
             }
         }
     }
+    
 }

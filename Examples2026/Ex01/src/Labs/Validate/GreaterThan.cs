@@ -2,6 +2,8 @@ namespace Labs.Validate;
 
 public class GreaterThan : ExpressionCore<int>
 {
+    public const int DEFAULT_EXPECTED = 0;
+    public readonly string ERR_MESSAGE = "Value {0} must be greater than {1}";
     private int expected;
 
     public GreaterThan(int exp)
@@ -14,7 +16,7 @@ public class GreaterThan : ExpressionCore<int>
         if (actual <= this.expected)
         {
             throw new ValidateException(
-                string.Format("Value {0} must be greater than {1}", 
+                string.Format(ERR_MESSAGE, 
                     actual, 
                     this.expected));
         }

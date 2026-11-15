@@ -86,7 +86,10 @@ function Invoke-Program {
         [int]$TimeoutSeconds
     )
 
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi = [System.Diagnostics.ProcessStartInfo]::new()
+    if ($null -eq $psi) {
+        throw 'Не удалось создать System.Diagnostics.ProcessStartInfo. Проверьте окружение PowerShell (переопределённые командлеты в профиле).'
+    }
     $psi.FileName = $File
     $psi.Arguments = ($Arguments | ForEach-Object {
         if ($_ -match '[\s"]') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ }
@@ -96,7 +99,7 @@ function Invoke-Program {
     $psi.RedirectStandardError = $true
     $psi.CreateNoWindow = $true
 
-    $proc = New-Object System.Diagnostics.Process
+    $proc = [System.Diagnostics.Process]::new()
     $proc.StartInfo = $psi
 
     $result = [PSCustomObject]@{

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Labs.Validate;
 
 namespace Labs.Utils;
@@ -21,7 +22,7 @@ public static class IOUtils
         parameters = CmdArgsParser.Parse(args);
     }
 
-    public static T GetArg<T>(string argName, IExpression validateExp = null)
+    public static T GetArg<T>(string argName, IExpression<T>? validateExp = null)
     {
         T value = (T) Convert.ChangeType(parameters[argName], typeof(T));
         if (validateExp != null)
@@ -33,7 +34,7 @@ public static class IOUtils
 
     public delegate void ValidationDelegate<T>(T value);
 
-    public static T GetArg<T>(string argName, ValidationDelegate<T> validationHandler = null)
+    public static T GetArg<T>(string argName, ValidationDelegate<T>? validationHandler = null)
     {
         T value = (T) Convert.ChangeType(parameters[argName], typeof(T));
         if (validationHandler != null)
@@ -43,7 +44,7 @@ public static class IOUtils
         return value;
     }
 
-    public static int GetDateArg(string argName, IExpression validateExp = null)
+    public static DateTime GetDateArg(string argName, IExpression<DateTime>? validateExp = null)
     {
         DateTime value = DateTime.ParseExact(parameters[argName], "dd.MM.yyyy", CultureInfo.InvariantCulture);
         if (validateExp != null)

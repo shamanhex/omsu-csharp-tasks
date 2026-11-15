@@ -1,6 +1,6 @@
 namespace Labs.Validate;
 
-public class Equal : ExpressionCore
+public class Equal : ExpressionCore<int>
 {
     private int expected;
 

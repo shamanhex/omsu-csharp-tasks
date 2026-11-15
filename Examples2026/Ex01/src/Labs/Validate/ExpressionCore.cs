@@ -1,6 +1,6 @@
 namespace Labs.Validate;
 
-public abstract class ExpressionCore : IExpression<T>
+public abstract class ExpressionCore<T> : IExpression<T>
 {
     public abstract void Validate(T value);
 
