@@ -11,7 +11,7 @@ namespace Labs
         {            
             if (args.Length == 0)
             {
-                using (var help = new HelpContent())
+                using (HelpContent help = new HelpContent())
                 {
                     Console.Write(help.ReadAll());
                 }

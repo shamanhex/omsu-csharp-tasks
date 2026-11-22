@@ -10,7 +10,7 @@ namespace Labs.Utils
 
         private readonly SafeFileHandle _fileHandle;
 
-        private bool _disposed;
+        private bool _disposed = false;
 
         public HelpContent(string fileName = DefaultFileName)
         {
