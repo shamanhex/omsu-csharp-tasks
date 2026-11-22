@@ -34,7 +34,7 @@ public static class IOUtils
 
     public delegate void ValidationDelegate<T>(T value);
 
-    public static T GetArg<T>(string argName, ValidationDelegate<T>? validationHandler = null)
+    public static T GetArg<T>(string argName, ValidationDelegate<T>? validationHandler)
     {
         T value = (T) Convert.ChangeType(parameters[argName], typeof(T));
         if (validationHandler != null)
