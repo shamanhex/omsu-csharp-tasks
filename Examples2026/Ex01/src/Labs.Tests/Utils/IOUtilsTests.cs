@@ -9,7 +9,8 @@ public class IOUtilsTests
     public void IOUtils_GetArg_IntArg_ReturnsInt()
     {
         IOUtils.SetArgs(["-n", "42"]);
-        Assert.That(IOUtils.GetArg<int>("-n"), Is.EqualTo(42));
+        int value = IOUtils.GetArg<int>("-n");
+        Assert.That(value, Is.EqualTo(42));
     }
 
     [TestCase("-n", "1", 1)]
